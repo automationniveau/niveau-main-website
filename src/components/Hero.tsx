@@ -15,9 +15,7 @@ const Hero: React.FC = () => {
         <p className="mt-6 max-w-3xl mx-auto text-xl text-black">
           At Niveau Technologies, we believe great ideas deserve brilliant technology. We are more than a development agency we are a dedicated partner in your success, committed to transforming complex challenges into elegant, high-performance digital products.
         </p>
-        <p className="mt-4 max-w-3xl mx-auto text-xl text-black">
-          Because at Niveau, it’s not just about building software it's about building the engine for your global growth.
-        </p>
+      
         
         <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
           <a href="#contact" className="flex items-center gap-2 bg-[#0272b7] text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#02446d] transition-colors hover-lift hover-glow">

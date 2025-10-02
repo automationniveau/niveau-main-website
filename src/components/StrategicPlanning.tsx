@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Compass, BarChart3, Rocket } from 'lucide-react';
+import { MapPin, Compass, BarChart3, Rocket, ChevronRight } from 'lucide-react';
 import { useScrollAnimation, useStaggeredAnimation } from '../hooks/useScrollAnimation';
 
 const StrategicPlanning: React.FC = () => {
@@ -24,44 +24,136 @@ const StrategicPlanning: React.FC = () => {
           </p>
         </div>
 
-  {/* Plan Target Methodology */}
-  <div className="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border-4 border-[#0272b7] mb-16">
-          <h3 className="text-3xl font-bold text-zinc-800 text-center mb-12">Plan Target Excellence</h3>
+        {/* Plan Target Excellence - Modern Timeline */}
+        <div className="bg-[#0272b7] rounded-3xl p-8 md:p-12 shadow-2xl mb-16">
+          <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-12">Plan Target Excellence</h3>
           
-          <div
-            ref={methodologyAnimation.containerRef}
-            className="grid grid-cols-1 md:grid-cols-4 gap-8"
-          >
-            <div className={`text-center scroll-scale ${methodologyAnimation.visibleItems.has(0) ? 'scroll-visible' : ''}`}>
-              <div className="bg-[#02446d]/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="w-8 h-8 text-[#02446d]" />
-              </div>
-              <h4 className="text-lg font-semibold text-zinc-800 mb-2">Define</h4>
-              <p className="text-zinc-600 text-sm">Clear goal identification and scope definition</p>
+          {/* Desktop Timeline */}
+          <div className="hidden md:block">
+            <div
+              className="relative flex items-center justify-between max-w-6xl mx-auto"
+            >
+              {/* Timeline Line */}
+              <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-blue-400 to-white transform -translate-y-1/2 z-0"></div>
+              
+              {[
+                {
+                  icon: MapPin,
+                  title: "Define",
+                  description: "Clear goal identification and scope definition",
+                  number: 1
+                },
+                {
+                  icon: Compass,
+                  title: "Plan",
+                  description: "Strategic roadmap and resource allocation",
+                  number: 2
+                },
+                {
+                  icon: Rocket,
+                  title: "Execute",
+                  description: "Systematic implementation and monitoring",
+                  number: 3
+                },
+                {
+                  icon: BarChart3,
+                  title: "Optimize",
+                  description: "Continuous improvement and results analysis",
+                  number: 4
+                }
+              ].map((step, index) => (
+                <div key={index} className="relative z-10 flex flex-col items-center">
+                  <div
+                    className="group bg-white rounded-2xl p-6 shadow-lg border-4 border-[#0272b7] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 w-64"
+                  >
+                    {/* Step Number */}
+                    <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-400 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                      {step.number}
+                    </div>
+                    
+                    {/* Icon */}
+                    <div className="bg-gradient-to-r from-blue-100 to-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:from-blue-200 group-hover:to-blue-50 transition-all duration-300">
+                      <step.icon className="w-8 h-8 text-blue-600 group-hover:text-blue-700 transition-colors duration-300" />
+                    </div>
+                    
+                    {/* Title */}
+                    <h4 className="text-lg font-bold text-black mb-3 text-center">{step.title}</h4>
+                    
+                    {/* Description */}
+                    <p className="text-gray-600 text-sm text-center leading-relaxed">{step.description}</p>
+                  </div>
+                  
+                  {/* Arrow Connector */}
+                  {index < 3 && (
+                    <ChevronRight className="absolute -right-8 top-1/2 transform -translate-y-1/2 w-6 h-6 text-white z-20" />
+                  )}
+                </div>
+              ))}
             </div>
-            
-            <div className={`text-center scroll-scale ${methodologyAnimation.visibleItems.has(1) ? 'scroll-visible' : ''}`}>
-              <div className="bg-[#02446d]/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Compass className="w-8 h-8 text-[#02446d]" />
-              </div>
-              <h4 className="text-lg font-semibold text-zinc-800 mb-2">Plan</h4>
-              <p className="text-zinc-600 text-sm">Strategic roadmap and resource allocation</p>
-            </div>
-            
-            <div className={`text-center scroll-scale ${methodologyAnimation.visibleItems.has(2) ? 'scroll-visible' : ''}`}>
-              <div className="bg-[#02446d]/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Rocket className="w-8 h-8 text-[#02446d]" />
-              </div>
-              <h4 className="text-lg font-semibold text-zinc-800 mb-2">Execute</h4>
-              <p className="text-zinc-600 text-sm">Systematic implementation and monitoring</p>
-            </div>
-            
-            <div className={`text-center scroll-scale hover-pop-border ${methodologyAnimation.visibleItems.has(3) ? 'scroll-visible' : ''}`}>
-              <div className="bg-[#02446d]/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <BarChart3 className="w-8 h-8 text-[#02446d]" />
-              </div>
-              <h4 className="text-lg font-semibold text-zinc-800 mb-2">Optimize</h4>
-              <p className="text-zinc-600 text-sm">Continuous improvement and results analysis</p>
+          </div>
+
+          {/* Mobile Vertical Layout */}
+          <div className="md:hidden space-y-6">
+            <div>
+              {[
+                {
+                  icon: MapPin,
+                  title: "Define",
+                  description: "Clear goal identification and scope definition",
+                  number: 1
+                },
+                {
+                  icon: Compass,
+                  title: "Plan",
+                  description: "Strategic roadmap and resource allocation",
+                  number: 2
+                },
+                {
+                  icon: Rocket,
+                  title: "Execute",
+                  description: "Systematic implementation and monitoring",
+                  number: 3
+                },
+                {
+                  icon: BarChart3,
+                  title: "Optimize",
+                  description: "Continuous improvement and results analysis",
+                  number: 4
+                }
+              ].map((step, index) => (
+                <div key={index} className="relative">
+                  <div
+                    className="bg-white rounded-2xl p-6 shadow-lg border-4 border-[#0272b7] hover:shadow-xl transition-all duration-300 relative"
+                  >
+                    {/* Step Number */}
+                    <div className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-400 text-white rounded-full flex items-center justify-center text-sm font-bold">
+                      {step.number}
+                    </div>
+                    
+                    <div className="flex items-start space-x-4">
+                      {/* Icon */}
+                      <div className="bg-gradient-to-r from-blue-100 to-white w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+                        <step.icon className="w-6 h-6 text-blue-600" />
+                      </div>
+                      
+                      <div className="flex-1">
+                        {/* Title */}
+                        <h4 className="text-lg font-bold text-black mb-2">{step.title}</h4>
+                        
+                        {/* Description */}
+                        <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Vertical Connector */}
+                  {index < 3 && (
+                    <div className="flex justify-center py-2">
+                      <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-white rounded-full"></div>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -109,7 +201,7 @@ const StrategicPlanning: React.FC = () => {
         >
           <a 
             href="#contact" 
-            className="inline-flex items-center px-8 py-4 bg-[#02446d] text-white font-semibold rounded-lg hover:bg-[#02446d]/80 transition-colors hover-scale hover:shadow-[#02446d]/20"
+            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-400 text-white font-semibold rounded-lg hover:bg-[#02446d]/80 transition-colors hover-scale hover:shadow-[#02446d]/20"
           >
             Start Strategic Planning
           </a>
