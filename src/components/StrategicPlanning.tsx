@@ -201,7 +201,7 @@ const StrategicPlanning: React.FC = () => {
         >
           <a 
             href="#contact" 
-            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-400 text-white font-semibold rounded-lg hover:bg-[#02446d]/80 transition-colors hover-scale hover:shadow-[#02446d]/20"
+            className="inline-flex items-center px-8 py-4 bg-[#02446d] text-white font-semibold rounded-lg hover:bg-[#01355a] transition-colors hover-scale hover:shadow-[#02446d]/20"
           >
             Start Strategic Planning
           </a>
